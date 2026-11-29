@@ -93,10 +93,13 @@ jobs:
           shared-key: ebpf-build
 
       - name: Install bpf-linker
+        # Pinned: an unpinned install pulled 0.13.0, which fails here with
+        # "could not find llvm-config". Keep both install steps on the same
+        # version, and bump it together with the nightly toolchain above.
         # Builds against the host LLVM (`apt install` provides LLVM 18 on
         # ubuntu-24.04 / 14 on ubuntu-22.04). bpf-linker is published on
         # crates.io.
-        run: cargo install bpf-linker --locked
+        run: cargo install bpf-linker --version 0.10.4 --locked
 
       - name: Build BPF programs
         run: scripts/build-ebpf.sh
@@ -145,7 +148,7 @@ jobs:
       # determinism.
 
       - name: Install bpf-linker
-        run: cargo install bpf-linker --locked
+        run: cargo install bpf-linker --version 0.10.4 --locked
 
       - name: Build BPF programs
         run: scripts/build-ebpf.sh
